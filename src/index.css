@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  background-color: #f8fafc;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f8fafc;
+  color: #0f172a;
+  @apply antialiased;
+}
+
+#root {
+  width: 100%;
+}
+
+.btn-primary {
+  @apply bg-primary-900 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest text-xs transition-all hover:bg-black active:scale-95 shadow-xl shadow-primary-900/20;
+}
+
+.glass-morphism {
+  @apply bg-white/60 backdrop-blur-2xl border border-white/40;
+}
+
+.admin-card {
+  @apply bg-white rounded-[2.5rem] border border-gray-100/50 shadow-2xl shadow-primary-900/5 overflow-hidden transition-all duration-500;
+}
+
+.admin-card:hover {
+  @apply shadow-primary-900/10 border-primary-100/50 -translate-y-1;
+}
+
+.sidebar-link {
+  @apply flex items-center gap-3 px-5 py-3.5 rounded-2xl transition-all font-bold text-primary-400/80 hover:bg-white/5 hover:text-white relative min-h-[44px];
+}
+
+.sidebar-link.active {
+  @apply bg-gradient-to-r from-primary-500 to-primary-600 text-white shadow-xl shadow-primary-500/30;
+}
+
+.sidebar-link.active::after {
+  content: '';
+  @apply absolute right-2 w-1.5 h-1.5 bg-white rounded-full shadow-sm;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-primary-900/10 rounded-full hover:bg-primary-900/20 transition-colors;
+}
+
+/* Animation Utilities */
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.status-badge {
+  @apply px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border transition-all;
+}
+
+.dashboard-gradient {
+  @apply bg-gradient-to-br from-[#002D56] to-[#004b8d];
+}
